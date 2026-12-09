@@ -1,10 +1,10 @@
 # Sidereal: Git Graph, Log & Worktrees
 
-A free Git graph, log and file history, modeled on TortoiseGit's log view, with worktrees and submodules built in. Use it in VS Code, as a standalone app for macOS, Windows and Linux, or in your AI agent's chat. No account, no ads, no telemetry.
+A free Git graph, log and file history, modeled on TortoiseGit's log view, with worktrees and submodules built in. Use it in VS Code, as a standalone app for macOS, Windows and Linux, or as an MCP app in your AI agent's chat. No account, no ads, no telemetry.
 
 ![Opening the graph, scrolling the history, and opening a commit's diff](https://raw.githubusercontent.com/ZacheryGlass/sidereal/main/media/hero.gif)
 
-[Download for macOS](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal-universal.dmg) · [Windows](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal-Setup.exe) · [Linux](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal.AppImage) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Aextension%2Fzglass.sidereal) · [Add to your AI agent](#in-your-ai-agents-chat) · [Report an issue](https://github.com/ZacheryGlass/sidereal/issues) · [Discussions](https://github.com/ZacheryGlass/sidereal/discussions) · [Changelog](https://github.com/ZacheryGlass/sidereal/blob/main/CHANGELOG.md)
+[Download for macOS](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal-universal.dmg) · [Windows](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal-Setup.exe) · [Linux](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal.AppImage) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Aextension%2Fzglass.sidereal) · [Add the MCP app](#mcp-app-for-ai-agents) · [Report an issue](https://github.com/ZacheryGlass/sidereal/issues) · [Discussions](https://github.com/ZacheryGlass/sidereal/discussions) · [Changelog](https://github.com/ZacheryGlass/sidereal/blob/main/CHANGELOG.md)
 
 ## Install
 
@@ -16,7 +16,7 @@ A free Git graph, log and file history, modeled on TortoiseGit's log view, with 
 code --install-extension zglass.sidereal
 ```
 
-**AI agents** (MCP server and plugin): [Add to Cursor](https://cursor.com/install-mcp?name=sidereal&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInNpZGVyZWFsLW1jcCJdfQ%3D%3D), and Claude Desktop, Claude Code, Copilot CLI, Codex and others [below](#in-your-ai-agents-chat).
+**MCP app for AI agents** (server and plugin): [Add to Cursor](https://cursor.com/install-mcp?name=sidereal&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInNpZGVyZWFsLW1jcCJdfQ%3D%3D), and Claude Desktop, Claude Code, Copilot CLI, Codex and others [below](#mcp-app-for-ai-agents).
 
 The app and the extension need Git 2.33 or later.
 
@@ -70,13 +70,13 @@ Drag and drop: rest on a target to preview the result, then choose what to do ([
 - **Issue linking**: rules in settings, or the bugtraq settings from a TortoiseGit `.tgitconfig`, turn issue numbers in commit messages into links.
 - Follows your color theme, and the repositories open in Source Control.
 
-## In your AI agent's chat
+## MCP app for AI agents
 
-Sidereal's MCP server shows your repository in the conversation with an AI agent: the graph, its branches, and each commit's details and diffs. The view plays each git operation as it happens, whoever ran it (a commit landing, a merge joining two branches, a rebase moving commits), and a bar along its bottom steps back and forth through the earlier ones. A second, smaller view shows only the branches the latest commands involved. Sidereal only reads: neither its view nor its tools change a repository.
+Sidereal's MCP app shows your repository in the conversation with an AI agent: the graph, its branches, and each commit's details and diffs. The view plays each git operation as it happens, whoever ran it (a commit landing, a merge joining two branches, a rebase moving commits), and a bar along its bottom steps back and forth through the earlier ones. A second, smaller view shows only the branches the latest commands involved. Sidereal only reads: neither its view nor its tools change a repository.
 
 ![The view playing a commit: the commit rises out of the uncommitted changes as the branch's label moves onto it](https://raw.githubusercontent.com/ZacheryGlass/sidereal/main/media/mcp/commit.gif)
 
-The view shows in Claude Desktop and in VS Code's Copilot Chat (where MCP Apps are experimental); other clients get the branch, status and latest commits as text. [Watch the tutorial](https://zacheryglass.com/sidereal/tutorials/#mcp). Needs Node 20 or later and Git.
+The view shows in Claude Desktop and in VS Code's Copilot Chat (where MCP apps are experimental); other clients get the branch, status and latest commits as text. [Watch the tutorial](https://zacheryglass.com/sidereal/tutorials/#mcp). Needs Node 20 or later and Git.
 
 **VS Code**: comes with the extension (VS Code 1.101 or later), nothing else to add.
 
@@ -191,8 +191,8 @@ VS Code 1.74 or later and Git 2.33 or later.
 **Does Sidereal run without VS Code?**
 Yes. The [standalone app](#standalone-app) runs on macOS, Windows and Linux.
 
-**Can my AI agent show me the Git graph?**
-Yes, with Sidereal's [MCP server](#in-your-ai-agents-chat): as Sidereal's view in Claude Desktop and VS Code's Copilot Chat, as text elsewhere.
+**Does Sidereal have an MCP app?**
+Yes: its [MCP app](#mcp-app-for-ai-agents) shows the graph in your AI agent's chat, as Sidereal's view in Claude Desktop and VS Code's Copilot Chat, as text elsewhere.
 
 **Does Sidereal work in VSCodium?**
 Yes. Install it from [Open VSX](https://open-vsx.org/extension/zglass/sidereal), where VSCodium finds its extensions. Each release is checked in VSCodium: the graph, commit details and diffs, filters, the context menus, worktrees and submodules.
@@ -278,7 +278,7 @@ Sidereal also runs without VS Code, as an app for macOS 13 or later (Apple silic
 
 ## About this repository
 
-This repository holds Sidereal's [issue tracker](https://github.com/ZacheryGlass/sidereal/issues), [discussions](https://github.com/ZacheryGlass/sidereal/discussions), [changelog](CHANGELOG.md), [releases](https://github.com/ZacheryGlass/sidereal/releases) (the extension's VSIX and the standalone app's downloads), images, and the plugin for AI agents (`plugins/sidereal`, in a marketplace of its own: see [In your AI agent's chat](#in-your-ai-agents-chat)). Sidereal's source code is private.
+This repository holds Sidereal's [issue tracker](https://github.com/ZacheryGlass/sidereal/issues), [discussions](https://github.com/ZacheryGlass/sidereal/discussions), [changelog](CHANGELOG.md), [releases](https://github.com/ZacheryGlass/sidereal/releases) (the extension's VSIX and the standalone app's downloads), images, and the plugin for AI agents (`plugins/sidereal`, in a marketplace of its own: see [MCP app for AI agents](#mcp-app-for-ai-agents)). Sidereal's source code is private.
 
 ## License
 
