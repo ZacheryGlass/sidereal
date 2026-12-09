@@ -1,0 +1,25 @@
+Copyright (c) 2026 Zachery Glass. All rights reserved.
+
+This software, including its source code, object code, images and documentation (the "Software"), is the
+property of Zachery Glass and is protected by copyright law.
+
+You may install and use the Software, as published by Zachery Glass, for your personal or internal business
+purposes.
+
+Without prior written permission from Zachery Glass, you may not, in whole or in part:
+  - copy, modify, translate or create derivative works of the Software;
+  - distribute, publish, sublicense, sell, rent, lend or otherwise make the Software or any derivative work
+    available to others;
+  - reverse engineer, decompile or disassemble the Software, except to the extent applicable law expressly
+    permits it despite this restriction;
+  - remove or alter any copyright or proprietary notice in the Software.
+
+All rights not expressly granted in this license are reserved.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+The Software includes third-party components that remain under their own licenses, which apply to those
+components instead of this license. They are listed, with their license texts, in ThirdPartyNotices.txt.

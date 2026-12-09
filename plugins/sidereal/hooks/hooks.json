@@ -1,0 +1,17 @@
+{
+	"description": "After a git command that changes a repository, tells Claude to show it with Sidereal.",
+	"hooks": {
+		"PostToolUse": [
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/after-git.sh\"",
+						"timeout": 10
+					}
+				]
+			}
+		]
+	}
+}

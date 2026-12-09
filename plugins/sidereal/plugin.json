@@ -1,0 +1,22 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "sidereal",
+	"description": "Your repository's Git graph in the conversation: Sidereal's MCP server, which shows the graph and plays each git operation as an animation, with a skill and a hook that have the agent show it after its git commands.",
+	"version": "1.18.0",
+	"author": {
+		"name": "Sidereal",
+		"url": "https://github.com/ZacheryGlass/sidereal#readme"
+	},
+	"homepage": "https://github.com/ZacheryGlass/sidereal#readme",
+	"repository": "https://github.com/ZacheryGlass/sidereal.git",
+	"license": "SEE LICENSE IN LICENSE.txt",
+	"keywords": [
+		"mcp",
+		"mcp-server",
+		"mcp-apps",
+		"git",
+		"git graph",
+		"git log",
+		"sidereal"
+	]
+}

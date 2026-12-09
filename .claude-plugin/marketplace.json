@@ -1,0 +1,14 @@
+{
+  "name": "sidereal",
+  "description": "Sidereal's agent plugin: your repository's Git graph in the conversation.",
+  "owner": {
+    "name": "Sidereal"
+  },
+  "plugins": [
+    {
+      "name": "sidereal",
+      "source": "./plugins/sidereal",
+      "description": "Has the agent show the Git graph with Sidereal after its git commands: a skill and a hook, and in Agent Plugins clients Sidereal's MCP server."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+	"version": 1,
+	"hooks": {
+		"postToolUse": [
+			{
+				"type": "command",
+				"bash": "sh \"${PLUGIN_ROOT}/com.github.copilot/hooks/after-git.sh\"",
+				"powershell": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}/com.github.copilot/hooks/after-git.ps1\"",
+				"timeoutSec": 10
+			}
+		]
+	}
+}
