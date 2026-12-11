@@ -1,7 +1,7 @@
 {
 	"name": "sidereal",
 	"description": "Has Claude show your repository's Git graph with Sidereal after its git commands: a skill and a hook. Needs Sidereal's MCP server among the client's MCP servers.",
-	"version": "1.18.0",
+	"version": "1.18.1",
 	"author": {
 		"name": "Sidereal",
 		"url": "https://github.com/ZacheryGlass/sidereal#readme"
