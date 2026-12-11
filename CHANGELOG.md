@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.18.1 - 2026-12-11
+
+- **Standalone app**: on Windows, the menu button at the top left of the window is the whole corner. A press beside its three lines, or with the pointer pushed into the corner of a maximized window, opens the menu, as a click on the lines does. Before, only the lines' 26 pixels were the button: a press around them did nothing, or moved the window.
+- **Standalone app**: on Windows, the menu button opens the menu again after a menu that Windows never reported closed, and after the computer's clock was set back. Before, either left the button dead in that window until Sidereal was started again.
+- **Standalone app**: **Settings** has the keyboard as it opens from the window's menu or with Ctrl+, (Cmd+, on macOS), also when the keyboard was on the tab strip, as after the menu was opened with Alt. Before, typing went nowhere and Escape didn't close the dialog until it was clicked.
+- **Standalone app**: **Settings** opened while a menu of the view was open (**More Actions**, a commit's menu) has the keyboard: the menu closes at the first key. Since 1.18.0, the arrow keys, Home, End, Enter, Space and Escape went to the menu hidden under the dialog, where Enter could run one of its commands, and Escape closed the menu and then nothing.
+- **Standalone app**: **Settings** opened over a form of the view (**Add Remote**, say) has the keyboard. Before, a click in one of its fields put the keyboard back in the form under it, which took what was typed.
+- **Standalone app**: **Settings** opens with a settings file that holds a value of the wrong kind for a setting (text where a list belongs, or a list of numbers where one of colors does, in a file changed by hand): the setting reads as its default. Before, the dialog didn't open, and neither did any other dialog of that tab until Sidereal was started again.
+- **Standalone app**: dragging an edge of **Settings** in a window too small for its smallest size keeps the size you gave it. Before, the drag set it to the smallest, which showed later in a larger window.
+- With the search menu open over the filter field of a narrow view, Home and End move the caret in the field, and Enter applies what you typed unless the arrow keys chose an item of the menu. Since 1.18.0, Home and End moved the menu's highlight, and Enter chose the item the pointer happened to rest on.
+- The ripple that shows the new SHA-1s of commits written again (after **Edit commit message...**, a rebase or an amend) plays smoothly on slower computers: its rolling characters, tints and rings are moved by the compositor alone, the view styling and painting nothing while they play. Before, the view styled and painted every rolling character again at each frame, which showed as a low frame rate.
+- The graph's motions as the repository changes (rows sliding apart for a new commit, a reset, a merge) take a fraction of the work per frame they took, which shows on slower computers. A sliding row no longer has every one of its cells styled again at each frame, and the view no longer draws a frame of its own for each one of a motion that the compositor plays alone.
+
 ## 1.18.0 - 2026-12-09
 
 - **Standalone app**: each release also has the installers under names without the version (`Sidereal-universal.dmg`, `Sidereal-Setup.exe`, `Sidereal.AppImage`), so a link to `releases/latest/download/` and the name always downloads the newest. The README and the website link to these.
