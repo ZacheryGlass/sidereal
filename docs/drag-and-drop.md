@@ -1,13 +1,15 @@
 # Drag and drop in the graph
 
-Drag a branch label or commits onto another row of the graph to rebase, merge or cherry-pick. Resting on a target previews the result in the graph; dropping opens a menu of what the drop can do, and the usual prompt confirms before anything changes.
+Drag a branch label or commits onto another row of the graph to rebase, fast-forward, merge or cherry-pick. Resting on a target previews the result in the graph; dropping opens a menu of what the drop can do. A rebase, merge or cherry-pick is then planned in the graph, and nothing changes until you press its button in the banner above. A fast-forward, which loses nothing, runs at once.
 
 | Drag | Onto | Does |
 |---|---|---|
 | A branch label | Another commit or branch | Rebase the branch there, even one that isn't checked out |
+| A branch label | A commit or branch ahead of it on its line | Fast-forward the branch there |
 | A branch label | The checked-out branch | Rebase or merge |
 | A remote-tracking branch | The checked-out branch | Merge |
 | Commits, or a selection | The checked-out branch | Cherry-pick |
+| The checked-out branch's own commits | The **New branch** lane beside them | Move them to a new branch |
 
 The commits a drop moves are banded in their lane's color, first where they are, then where the preview puts them. With your system's reduce motion setting on, the graph changes without animating.
 
@@ -25,7 +27,7 @@ Drag the checked-out branch onto another branch to rebase it there. Escape puts 
 
 ## Fast-forward a branch
 
-A branch that's behind has no commits of its own to copy, so only its label moves.
+Drag a branch that's behind onto a commit or branch ahead of it on its line and choose **Fast-forward**. It has no commits of its own to copy, so only its label moves, at once and without checking it out. The checked-out branch brings the working tree along.
 
 ![A branch that's behind dragged onto main, only its label moving](https://raw.githubusercontent.com/ZacheryGlass/sidereal/main/media/drag/fast-forward.gif)
 
@@ -52,6 +54,10 @@ Drag a commit onto the checked-out branch. The preview puts a copy on top, and C
 Select commits with Ctrl/Cmd+Click or Shift+Click, then drag them. They're copied oldest first.
 
 ![Two selected commits dragged onto the checked-out branch, copied oldest first](https://raw.githubusercontent.com/ZacheryGlass/sidereal/main/media/drag/cherry-pick-selection.gif)
+
+## Move commits to a new branch
+
+Drag commits of the checked-out branch, or a selection of them, and a dashed **New branch** lane shows in the graph column beside them. Drop them in it to plan their move off the branch to a new one, as **Move to a new branch...** in their menu does: tick more commits or fewer, type the branch's name on its label in the graph, and press Enter or Move. Nothing changes until then, and Escape cancels. Where the commits can't move (HEAD is detached, say), the lane is greyed out and says why with the pointer over it.
 
 ## Change your mind
 
