@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.20.1 - 2026-12-15
+
+- **Standalone app**: on Windows, two windows no longer flicker at start, each taking the focus from the other until Sidereal was ended in Task Manager. It could happen whenever a maximized window opened again at the same moment as another, also in earlier versions. The window in front now has the keyboard, not a maximized one behind it.
+
 ## 1.20.0 - 2026-12-15
 
 - On macOS, Commit is Cmd+Enter and Push and Pull are Ctrl+Cmd+Up and Ctrl+Cmd+Down, as macOS keeps Ctrl+Space (switching the input source), Ctrl+Up (Mission Control) and Ctrl+Down (the app's windows) for itself. Windows and Linux keep Git Extensions' keys, and keys changed in **Settings > Keyboard Shortcuts** stay as they are.
