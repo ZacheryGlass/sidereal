@@ -16,7 +16,7 @@ A free Git graph, log and file history, modeled on TortoiseGit's log view, with 
 code --install-extension zglass.sidereal
 ```
 
-**MCP app for AI agents** (server and plugin): [Add to Cursor](https://cursor.com/install-mcp?name=sidereal&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInNpZGVyZWFsLW1jcCJdfQ%3D%3D), and Claude Desktop, Claude Code, Copilot CLI, Codex and others [below](#mcp-app-for-ai-agents).
+**MCP app for AI agents** (server and plugin): [Add to Cursor](https://cursor.com/install-mcp?name=sidereal&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInNpZGVyZWFsLW1jcCJdfQ%3D%3D), and Claude Desktop, Claude Code, the ChatGPT desktop app, Codex, Copilot CLI and others [below](#mcp-app-for-ai-agents).
 
 The app and the extension need Git 2.33 or later.
 
@@ -76,7 +76,7 @@ Sidereal's MCP app shows your repository in the conversation with an AI agent: t
 
 ![The view playing a commit: the commit rises out of the uncommitted changes as the branch's label moves onto it](https://raw.githubusercontent.com/ZacheryGlass/sidereal/main/media/mcp/commit.gif)
 
-The view shows in Claude Desktop and in VS Code's Copilot Chat (where MCP apps are experimental); other clients get the branch, status and latest commits as text. [Watch the tutorial](https://zacheryglass.com/sidereal/tutorials/#mcp). Needs Node 20 or later and Git.
+The view shows in Claude Desktop, in the ChatGPT desktop app's Codex chats and in VS Code's Copilot Chat (where MCP apps are experimental); other clients get the branch, status and latest commits as text. [Watch the tutorial](https://zacheryglass.com/sidereal/tutorials/#mcp). Needs Node 20 or later and Git.
 
 **VS Code**: comes with the extension (VS Code 1.101 or later), nothing else to add.
 
@@ -110,10 +110,18 @@ copilot plugin marketplace add ZacheryGlass/sidereal
 copilot plugin install sidereal@sidereal
 ```
 
-**Codex CLI**:
+**ChatGPT desktop app (Codex) and Codex CLI**, which share their settings (then restart the app):
 
 ```bash
 codex mcp add sidereal -- npx -y sidereal-mcp
+```
+
+Without the CLI, in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.sidereal]
+command = "npx"
+args = ["-y", "sidereal-mcp"]
 ```
 
 **Any other client**: an MCP server with command `npx`, arguments `-y sidereal-mcp`.
@@ -192,7 +200,7 @@ VS Code 1.74 or later and Git 2.33 or later.
 Yes. The [standalone app](#standalone-app) runs on macOS, Windows and Linux.
 
 **Does Sidereal have an MCP app?**
-Yes: its [MCP app](#mcp-app-for-ai-agents) shows the graph in your AI agent's chat, as Sidereal's view in Claude Desktop and VS Code's Copilot Chat, as text elsewhere.
+Yes: its [MCP app](#mcp-app-for-ai-agents) shows the graph in your AI agent's chat, as Sidereal's view in Claude Desktop, the ChatGPT desktop app's Codex chats and VS Code's Copilot Chat, as text elsewhere.
 
 **Does Sidereal work in VSCodium?**
 Yes. Install it from [Open VSX](https://open-vsx.org/extension/zglass/sidereal), where VSCodium finds its extensions. Each release is checked in VSCodium: the graph, commit details and diffs, filters, the context menus, worktrees and submodules.
