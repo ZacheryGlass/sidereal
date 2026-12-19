@@ -45,10 +45,28 @@ copilot plugin marketplace add ZacheryGlass/sidereal
 copilot plugin install sidereal@sidereal
 ```
 
-**Codex CLI**:
+**ChatGPT desktop app (Codex) and Codex CLI**, which share their settings: the plugin, which brings the server, and has the agent show the graph after its git commands (Codex 0.175 or later):
+
+```bash
+codex plugin marketplace add ZacheryGlass/sidereal
+```
+
+```bash
+codex plugin add sidereal@sidereal
+```
+
+Restart the app, and trust the plugin's hook when asked (`/hooks` in the CLI), again after each update of the plugin. Or the server alone, not both:
 
 ```bash
 codex mcp add sidereal -- npx -y sidereal-mcp
+```
+
+Without the CLI, in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.sidereal]
+command = "npx"
+args = ["-y", "sidereal-mcp"]
 ```
 
 **Any other client**: an MCP server with command `npx`, arguments `-y sidereal-mcp`. Clients of [Agent Plugins](https://agent-plugins.org) can install the plugin from `ZacheryGlass/sidereal` (marketplace `sidereal`), which brings the server.

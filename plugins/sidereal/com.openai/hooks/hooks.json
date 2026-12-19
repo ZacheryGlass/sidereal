@@ -1,0 +1,18 @@
+{
+	"description": "After a git command that changes a repository, tells the agent to show it with Sidereal.",
+	"hooks": {
+		"PostToolUse": [
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "sh \"${PLUGIN_ROOT}/com.openai/hooks/after-git.sh\"",
+						"commandWindows": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}/com.openai/hooks/after-git.ps1\"",
+						"timeout": 10
+					}
+				]
+			}
+		]
+	}
+}

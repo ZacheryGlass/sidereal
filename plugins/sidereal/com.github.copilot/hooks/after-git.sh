@@ -2,7 +2,7 @@
 # An agent's hook, run after a tool call (PostToolUse): when the call ran a git command that changes a repository, it
 # tells the agent to show what it did with Sidereal, unless a Sidereal view of the repository is on screen already. The call comes as JSON on the input, and what is printed
 # (after-git.json, which the build writes beside this file in the shape the client reads) is added to what the model
-# reads of the call's result. The clients differ in the JSON they give (Claude Code, VS Code, the Copilot CLI) and none
+# reads of the call's result. The clients differ in the JSON they give (Claude Code, Codex, VS Code, the Copilot CLI) and none
 # promises a program that reads JSON, so the call is matched as text. Not every client can keep the hook to its shell
 # tool, so it runs after any tool's call and prints nothing for most.
 #
