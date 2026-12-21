@@ -2,7 +2,9 @@
 
 A free Git graph, log and file history, modeled on TortoiseGit's log view, with worktrees and submodules built in. Use it in VS Code, as a standalone app for macOS, Windows and Linux, or as an MCP app in your AI agent's chat. No account, no ads, no telemetry.
 
-![Opening the graph, scrolling the history, and opening a commit's diff](https://raw.githubusercontent.com/ZacheryGlass/sidereal/main/media/hero.gif)
+![A branch label dragged onto main: the graph previews the rebase, a plan says no conflicts are expected, Rebase runs it, and the notice after it offers Undo](https://raw.githubusercontent.com/ZacheryGlass/sidereal/main/media/drag/rebase-branch.gif)
+
+[Watch the film](https://zacheryglass.com/sidereal/) (a minute and a half) or the [tutorials](https://zacheryglass.com/sidereal/tutorials/), one feature at a time.
 
 [Download for macOS](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal-universal.dmg) · [Windows](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal-Setup.exe) · [Linux](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal.AppImage) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Aextension%2Fzglass.sidereal) · [Add the MCP app](#mcp-app-for-ai-agents) · [Report an issue](https://github.com/ZacheryGlass/sidereal/issues) · [Discussions](https://github.com/ZacheryGlass/sidereal/discussions) · [Changelog](https://github.com/ZacheryGlass/sidereal/blob/main/CHANGELOG.md)
 
@@ -52,18 +54,19 @@ Filters by path, author, message, date, revision range, SHA and refs:
 
 ![The filter panel showing the commits that touched src/render/ since September](https://raw.githubusercontent.com/ZacheryGlass/sidereal/main/media/filters.png)
 
-Drag and drop: rest on a target to preview the result, then choose what to do ([more examples](https://github.com/ZacheryGlass/sidereal/blob/main/docs/drag-and-drop.md)):
-
-![A branch label dragged onto main, previewing the rebase before it runs](https://raw.githubusercontent.com/ZacheryGlass/sidereal/main/media/drag/rebase-branch.gif)
-
 ## Features
 
 - **Commit graph** in an editor tab per repository. Commits stream in as they load, the controls and the header row stay in view while scrolling, and runs of commits are collapsed by default.
 - **Commit details** beside or below the list: changed files (as a list with each file's status, sortable by name, status or lines changed, or a tree of folders, with a filter), diffs, file history, blame, git notes and `git describe`.
-- **Commit form** for the working tree changes, with untracked files listed apart from the changes to tracked ones: stage or unstage files one by one or all at once, write a summary and description, amend the last commit or add a Signed-off-by, then **Commit** or **Commit & Push**.
-- **Git actions**: checkout, branch, merge, rebase, cherry-pick, revert, reset, tag, stash, notes, push, pull and fetch. Merge, rebase, cherry-pick and revert each open a dialog listing the commits they apply, and any rebase can be reordered, reworded or squashed before it runs. Patches can be generated and applied; branches and tags have managers; the reflog is one menu away. Drag a branch label onto a commit or branch to rebase it there, or onto the checked-out branch to merge it; drag commits onto the checked-out branch to cherry-pick them ([see it](https://github.com/ZacheryGlass/sidereal/blob/main/docs/drag-and-drop.md)).
-- **Resolve with AI**: when a merge, rebase or cherry-pick stops on conflicts, hand the files to Claude Code, Codex or GitHub Copilot CLI, whichever you have installed and signed in to. Each file it settles is marked as resolved, and for a rebase it can continue through each later commit to the end. Settings can add instructions of your own to what the agent is told.
-- **Write with AI**: the sparkle beside the commit form's summary writes the commit message of the staged changes with the agent you have installed, running it read-only, in the style of the repository's recent commits, or as instructions of your own in Settings say (such as "Use Conventional Commits.").
+- **Commit form** for the working tree changes, with untracked files listed apart from the changes to tracked ones: stage or unstage files one by one or all at once, write a summary and description, amend the last commit, then **Commit**, or **Commit & Push** with the **Push** switch on. Projects that ask for a Signed-off-by line can show **Add Signed-off-by** in the settings.
+- **Plans before Git runs**: a rebase, merge, cherry-pick, revert or reset is laid out in the graph first, under a banner that says what it will do, and nothing changes until you confirm it. With Git 2.40 or later, a rebase is also tried ahead without touching your files, and the plan says whether it would stop on a conflict, and in which file. A planned rebase can be reordered, reworded or squashed, and commits dropped from it, before it runs. Pointing at one of these actions in a right-click menu previews it in the graph.
+- **Drag and drop**: drag a branch label onto a commit or branch to rebase it there (or fast-forward it, when that commit is ahead of it) or reset it there, or onto the checked-out branch to merge it; drag commits onto the checked-out branch to cherry-pick them, or the checked-out branch's own commits into the **New branch** lane that shows beside them to move them to a new branch ([see it](https://github.com/ZacheryGlass/sidereal/blob/main/docs/drag-and-drop.md)).
+- **Pull and Push** say what they will do: when you have commits or edits of your own, Pull shows what comes in, from whom, and whether it conflicts with a file you are editing. Push lists the commits it sends, and says before Git does when the remote has commits you don't have yet.
+- **Undo**: the toolbar's Undo lists the recent changes Sidereal made, such as a deleted branch, discarded changes, a reset or a merge, and puts each back. A rebase, pull or commit offers its own Undo once it is done.
+- **Edit a commit's message** from the pencil on its row, for any commit you haven't pushed, also one with more commits on top.
+- **More Git actions**: checkout, branch, tag, stash, notes, fetch and patches, with managers for branches and tags, and the reflog one menu away.
+- **Resolve with AI**: when a merge, rebase or cherry-pick stops on conflicts, hand the files to Claude Code, Codex or GitHub Copilot CLI, whichever you have installed and signed in to. Each file it resolves is marked as resolved, and for a rebase it can continue through each later commit to the end. Settings shows the rules the agent is given, for you to change.
+- **Write with AI**: the sparkle beside the commit form's summary writes the commit message of the staged changes with the agent you have installed, running it read-only, in the style of the repository's recent commits, or as you change its rules in Settings (such as "Use Conventional Commits.").
 - **Filters**: path, author, message, SHA, refs, date range and revision range, plus first-parent, no-merges, follow-renames and a compressed graph. The quick filter searches messages, authors, SHA and refs at once. Jump between merges.
 - **Worktrees**: see which branches other worktrees have checked out, create a worktree from any branch or commit, open it in a new window, the current window or its own Sidereal tab, and move uncommitted changes between worktrees.
 - **Submodules** nested under their parent repository. A pointer change shows its commit range and opens the submodule's history for it; out-of-date submodules have an inline **Update**.
@@ -110,7 +113,17 @@ copilot plugin marketplace add ZacheryGlass/sidereal
 copilot plugin install sidereal@sidereal
 ```
 
-**ChatGPT desktop app (Codex) and Codex CLI**, which share their settings (then restart the app):
+**ChatGPT desktop app (Codex) and Codex CLI**, which share their settings: the plugin, which brings the server, and has the agent show the graph after its git commands (Codex 0.175 or later):
+
+```bash
+codex plugin marketplace add ZacheryGlass/sidereal
+```
+
+```bash
+codex plugin add sidereal@sidereal
+```
+
+Restart the app, and trust the plugin's hook when asked (`/hooks` in the CLI), again after each update of the plugin. Or the server alone, not both:
 
 ```bash
 codex mcp add sidereal -- npx -y sidereal-mcp
@@ -128,18 +141,18 @@ args = ["-y", "sidereal-mcp"]
 
 ## How it compares
 
-As of October 2026, from each extension's Marketplace listing, issue tracker and pricing page:
+As of December 2026, from each extension's Marketplace listing, issue tracker and pricing page:
 
 | | Sidereal | [Git Graph](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph) | [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) |
 |---|---|---|---|
 | Price | Free | Free | Commit Graph and worktrees free for public and local repositories ([pricing](https://www.gitkraken.com/gitlens/pricing)) |
-| Last release | October 2026 | April 2021 | October 2026 |
+| Last release | December 2026 | April 2021 | December 2026 |
 
 Git Graph's open feature requests that Sidereal already covers:
 
 | Request | Upvotes | Sidereal |
 |---|---|---|
-| [Filter the graph by file or folder (#70)](https://github.com/mhutchie/vscode-git-graph/issues/70) | 78 | **Paths** in the filter panel |
+| [Filter the graph by file or folder (#70)](https://github.com/mhutchie/vscode-git-graph/issues/70) | 79 | **Paths** in the filter panel |
 | [Keep the header visible while scrolling (#132)](https://github.com/mhutchie/vscode-git-graph/issues/132) | 33 | The controls and the header row stay in view |
 | [Display git notes (#475)](https://github.com/mhutchie/vscode-git-graph/issues/475) | 19 | Notes in the commit details, and a filter that searches them |
 | [Create and apply patches (#538)](https://github.com/mhutchie/vscode-git-graph/issues/538) | 17 | **Generate Patches** and **Apply Patches...** |
@@ -149,7 +162,7 @@ VS Code's built-in Source Control Graph shows commits, branches, and incoming or
 ## Coming from Git Graph
 
 - Open the graph with **Sidereal: Open Sidereal View**, the Sidereal button in Source Control's title bar, or the Sidereal icon in the activity bar.
-- The Repo and Branches dropdowns, the commit details view and the right-click menus work the way you expect; filters live behind the funnel button.
+- The Repo and Branches dropdowns, the commit details view and the right-click menus work the way you expect; filters live behind **More Filters...** in the filter field's search menu.
 - Requests that stayed open in Git Graph's tracker are here: filtering by path, notes, patches and a pinned header row.
 
 ## Coming from TortoiseGit
@@ -161,7 +174,7 @@ VS Code's built-in Source Control Graph shows commits, branches, and incoming or
 ## Coming from Git Extensions
 
 - **Pull**, **Fetch**, **Push**, **Commit** and **Stash** are next to the Branches dropdown. The arrow beside Pull has **Pull - merge**, **Pull - rebase** and **Set default Pull button action**; the arrow beside Fetch has **Fetch**, **Fetch all**, **Fetch and prune all** and **Set default Fetch button action**.
-- The same shortcuts: Ctrl+Space commits, Ctrl+Up pushes, Ctrl+Down pulls, Ctrl+Shift+Down fetches, Ctrl+Alt+Up and Ctrl+Alt+Down stash and pop. The standalone app lets you change them in **Settings > Keyboard Shortcuts**.
+- The same shortcuts: Ctrl+Space commits, Ctrl+Up pushes, Ctrl+Down pulls, Ctrl+Shift+Down fetches, Ctrl+Alt+Up and Ctrl+Alt+Down stash and pop. macOS keeps three of those keys, so there Cmd+Enter commits and Ctrl+Cmd+Up / Down push and pull. The standalone app lets you change them in **Settings > Keyboard shortcuts**.
 - Git Extensions runs only on Windows. Sidereal also runs on macOS and Linux, as an app or in VS Code.
 
 ## FAQ
@@ -191,7 +204,7 @@ Sidereal's References side bar lists every worktree, and the graph marks the bra
 Submodules are nested under their parent repository. Clicking a submodule pointer change in a commit's details opens the submodule's history for that range in its own tab.
 
 **How do I filter Git history by folder or file?**
-Open the filter panel (the funnel button) and enter paths such as `src/` or `README.md`. **View File History** on a file in the Explorer does the same for one file.
+Open the filter panel (**More Filters...** at the end of the filter field's search menu) and enter paths such as `src/` or `README.md`. **View File History** on a file in the Explorer does the same for one file. The commit your checked out version comes from is labelled **Current version**.
 
 **Which versions does Sidereal need?**
 VS Code 1.74 or later and Git 2.33 or later.
@@ -224,6 +237,10 @@ Run **Sidereal: Open Sidereal View** from the Command Palette, or click a branch
 |---|---|---|
 | `sidereal.graph.branchColors` | theme colors | Colors of the graph's branch lines. |
 | `sidereal.graph.colorRows` | `false` | Tint each commit row faintly with its graph color. |
+| `sidereal.graph.authorInitials` | `false` | Show commit authors as their initials at any width, not only where names don't fit. |
+| `sidereal.graph.emailAndAgeOnHover` | `true` | Show the author's email and how long ago the commit was made (with `dateFormat` `Relative`, its date) on the row under the pointer. |
+| `sidereal.graph.dateFormat` | `Default` | How dates are written in the commit, branch and tag lists: `Default`, `ISO`, `Day/Month/Year`, `Month/Day/Year` or `Relative`. |
+| `sidereal.animations` | `true` | Play the graph's motion when the repository changes (commits landing, labels moving, rewritten commits rippling) and the view's other animations. Off, it changes at once. |
 | `sidereal.referenceLabels.showAheadBehind` | `true` | Show how far each branch is ahead of or behind its upstream. |
 | `sidereal.commitDetails.describe` | `Disabled` | Which references describe a commit in its details (`git describe`), or `Disabled` not to. |
 | `sidereal.documents.editorGroup` | `Active` | Editor group for files and diffs opened from Sidereal. |
@@ -235,11 +252,11 @@ Run **Sidereal: Open Sidereal View** from the Command Palette, or click a branch
 
 Sidereal also runs without VS Code, as an app for macOS 13 or later (Apple silicon and Intel), Windows 10 or later (x64 and Arm) and Linux (x64). Download it for [macOS](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal-universal.dmg) (a `.dmg`), [Windows](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal-Setup.exe) (an installer) or [Linux](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal.AppImage) (an `.AppImage`), or pick a file from the [latest release](https://github.com/ZacheryGlass/sidereal/releases/latest). It needs Git 2.33 or later installed.
 
-- Each repository opens in a tab: from **File > Open Repository**, the **New Tab** dialog (the **+** button, with your recent repositories and pinned favorites; a repository that is already open gets another tab), a folder dropped on the window or the app's icon, a submodule or worktree in the graph, or `sidereal [folder]` in a terminal (**File > Install sidereal Command**).
-- **Clone Repository** (in the **File** menu, on the start screen and in the **New Tab** dialog) clones a repository from a URL or a folder, with the options of `git clone` as switches, and opens it in a tab.
+- Each repository opens in a tab: from **File > Open Repository**, the **New Tab** page (the **+** button, with your recent repositories and pinned favorites), a folder dropped on the window or the app's icon, a submodule or worktree in the graph, or `sidereal [folder]` in a terminal (**File > Install sidereal Command**).
+- **Clone Repository** (in the **File** menu and on the start screen) clones a repository from a URL or a folder, with the options of `git clone` as switches, and opens it in a tab.
 - Drag a tab out of the window to give it a window of its own, or onto another window to move it there; **File > New Window** opens an empty one. The windows open again where they were when the app next starts.
 - Right-click a file or folder for **Sidereal > Show Log** or **Fetch**, and a folder for **Clone...**, as in TortoiseGit: in Explorer (added by the installer), the Finder (**File > Install Finder Quick Actions**) or Files and Dolphin on Linux (**File > Install File Manager Menu**). In a terminal, `sidereal --log <path>...`, `sidereal --fetch <path>...` and `sidereal --clone <folder>` do the same.
-- Diffs open in your diff tool and conflicts in your merge tool: Git's, or the one chosen in **Settings** (Beyond Compare, FileMerge, Meld and more). With none set, the app asks which of the installed ones to use. Blame and browsing a revision's files are only in the extension.
+- A file's changes show in the app's diff pane, where you can also stage, unstage or revert one hunk at a time and resolve conflicts one by one. **Open in Diff Tool** opens your diff tool instead, and conflicts can open in your merge tool: Git's, or the one chosen in **Settings** (Beyond Compare, FileMerge, Meld and more). With none set, the app asks which of the installed ones to use. Blame and browsing a revision's files are only in the extension.
 - At start, the app asks GitHub whether there is a newer version, and nothing else; **Settings** turns that off. The Windows app and the AppImage update themselves; the macOS app says when a new version is out.
 - An unsigned build is blocked on first launch. On macOS 15 or later, open the app, then choose **Open Anyway** in **System Settings > Privacy & Security**; on earlier versions, right-click the app in Finder and choose **Open**. On Windows, choose **More info > Run anyway**. On Linux, make the AppImage executable first (`chmod +x Sidereal*.AppImage`).
 
@@ -255,10 +272,11 @@ Sidereal also runs without VS Code, as an app for macOS 13 or later (Apple silic
 | Side bar with branches, remotes, tags, stashes, worktrees, submodules | ✅ | ❌ | The app shows these only in the graph |
 | **Commit details** | | | |
 | Changed files, git notes, `git describe` | ✅ | ✅ | |
-| A file's log ("Show log") | ✅ | ✅ | |
-| File diffs | ✅ | ✅ | The app opens them in your external diff tool |
+| A file's history ("Show history") | ✅ | ✅ | |
+| File diffs | ✅ | ✅ | The app shows them in a diff pane of its own, or opens your external diff tool |
+| Stage, unstage or revert one hunk | ❌ | ✅ | In the app's diff pane |
 | Open a file at a revision | ✅ | ✅ | The app opens a temporary copy in the file's default app |
-| Conflicted files | ✅ | ✅ | The app opens them in your merge tool |
+| Conflicted files | ✅ | ✅ | The app steps through their conflicts in its diff pane, or opens your merge tool |
 | Resolve conflicts with an AI agent (Claude Code, Codex, GitHub Copilot CLI) | ✅ | ✅ | Runs the agent you have installed, with your own account |
 | Write commit messages with an AI agent (Claude Code, Codex, GitHub Copilot CLI) | ✅ | ✅ | Runs the agent you have installed, read-only |
 | External directory diff, with tool setup | ✅ | ✅ | The app saves the tool in its own settings, not Git's config |
@@ -268,6 +286,7 @@ Sidereal also runs without VS Code, as an app for macOS 13 or later (Apple silic
 | **Actions** | | | |
 | Commit form | ✅ | ✅ | |
 | Checkout, branch, merge, rebase (incl. interactive), cherry-pick, revert, reset, tag, stash, notes, push, pull, fetch | ✅ | ✅ | The app asks for input inside the page instead of VS Code's prompts |
+| Plans in the graph, conflict forecast, drag and drop, Undo | ✅ | ✅ | |
 | Create and apply patches | ✅ | ✅ | |
 | Create worktrees, open one in a Sidereal tab | ✅ | ✅ | |
 | Open a worktree in a new or the current VS Code window | ✅ | ❌ | The app opens it in a tab instead |
@@ -280,7 +299,7 @@ Sidereal also runs without VS Code, as an app for macOS 13 or later (Apple silic
 | Command Palette, Explorer's **Open Git Log**, **Open Source Control View** | ✅ | ❌ | |
 | Open by dropping a folder, `sidereal [folder]`, or a start screen with recent repositories | ❌ | ✅ | |
 | Follows the theme | ✅ | ✅ | The app follows system light/dark, or the theme set in Settings |
-| Settings | ✅ | ✅ | The app has its own Settings dialog |
+| Settings | ✅ | ✅ | The app has its own Settings dialog, with a search |
 | Automatic updates | ✅ | ✅ | The Windows app and the AppImage update themselves from GitHub releases; the macOS app says when one is out |
 | Linux | ✅ | ✅ | The app is an x64 AppImage |
 
