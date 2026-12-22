@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.23.2 - 2026-12-21
+
+- The tips **Rebasing with submodules** and **Committed on the wrong branch?** show the right-click menu as it looks since 1.23.0, with its header, icons, keys and foot, where they still played the plain list it was before.
+
 ## 1.23.1 - 2026-12-21
 
 - Sidereal calls every action and thing what Git calls it again, where recent versions had words of their own (1.23's menus above all). What each does is still explained in plain words, in the foot of the menus, on the cards and in the tooltips. Keyboard shortcuts, settings, pinned menu items and the names of your stashes stay as they are.
