@@ -6,7 +6,7 @@
 			"command": "npx",
 			"args": [
 				"-y",
-				"sidereal-mcp@1.23.2"
+				"sidereal-mcp@1.24.0"
 			]
 		}
 	}
