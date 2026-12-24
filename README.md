@@ -4,7 +4,7 @@ A free Git graph, log and file history, modeled on TortoiseGit's log view, with 
 
 ![A branch label dragged onto main: the graph previews the rebase, a plan says no conflicts are expected, Rebase runs it, and the notice after it offers Undo](https://raw.githubusercontent.com/ZacheryGlass/sidereal/main/media/drag/rebase-branch.gif)
 
-[Watch the film](https://zacheryglass.com/sidereal/) (a minute and a half) or the [tutorials](https://zacheryglass.com/sidereal/tutorials/), one feature at a time.
+[Watch the film](https://zacheryglass.com/sidereal/) (under two minutes) or the [tutorials](https://zacheryglass.com/sidereal/tutorials/), one feature at a time.
 
 [Download for macOS](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal-universal.dmg) · [Windows](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal-Setup.exe) · [Linux](https://github.com/ZacheryGlass/sidereal/releases/latest/download/Sidereal.AppImage) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Aextension%2Fzglass.sidereal) · [Add the MCP app](#mcp-app-for-ai-agents) · [Report an issue](https://github.com/ZacheryGlass/sidereal/issues) · [Discussions](https://github.com/ZacheryGlass/sidereal/discussions) · [Changelog](https://github.com/ZacheryGlass/sidereal/blob/main/CHANGELOG.md)
 
@@ -52,7 +52,7 @@ A submodule pointer change opens the submodule's history for exactly that range:
 
 Filters by path, author, message, date, revision range, SHA and refs:
 
-![The filter panel showing the commits that touched src/render/ since September](https://raw.githubusercontent.com/ZacheryGlass/sidereal/main/media/filters.png)
+![The graph filtered to the commits that touched src/render/ since September](https://raw.githubusercontent.com/ZacheryGlass/sidereal/main/media/filters.png)
 
 ## Features
 
