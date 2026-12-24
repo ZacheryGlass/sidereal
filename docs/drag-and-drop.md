@@ -11,6 +11,7 @@ Drag a branch label or commits onto another row of the graph to rebase, fast-for
 | A remote-tracking branch | The checked-out branch | Merge |
 | Commits, or a selection | The checked-out branch | Cherry-pick |
 | The checked-out branch's own commits | The **New branch** lane beside them | Move them to a new branch |
+| The checked-out branch's own commits | The **Drop from branch** lane below it | Drop them from the branch |
 
 The commits a drop moves are banded in their lane's color, first where they are, then where the preview puts them. With your system's reduce motion setting on, the graph changes without animating.
 
@@ -63,6 +64,12 @@ Select commits with Ctrl/Cmd+Click or Shift+Click, then drag them. They're copie
 ## Move commits to a new branch
 
 Drag commits of the checked-out branch, or a selection of them, and a dashed **New branch** lane shows in the graph column beside them. Drop them in it to plan their move off the branch to a new one, as **Move to a new branch...** in their menu does: tick more commits or fewer, type the branch's name on its label in the graph, and press Enter or Move. Nothing changes until then, and Escape cancels. Where the commits can't move (HEAD is detached, say), the lane is greyed out and says why with the pointer over it.
+
+## Drop commits from the branch
+
+Below the **New branch** lane, the same drag shows a red **Drop from branch** lane. Drop the commits in it to delete them from the checked-out branch, as **Drop this commit** in their menu does. A banner asks first (**Are you sure you want to drop 2 commits from feature?**), with the commits struck through in the graph and the ones after them replayed without them. Nothing changes until you press Enter or click **Drop 2 commits**, and Escape cancels. Only your local branch changes: where the commits were pushed, the banner says that the next push needs a force push. Afterwards it says what was dropped, with **Undo** to put the commits back.
+
+Commits after the dropped ones may need what those changed. The banner says so before you decide (**Conflict expected in survey.ts**), with **Let AI resolve conflicts** beside it, and if the rebase stops on a conflict you can still choose **Resolve with AI** or resolve it yourself. A merge commit can't be dropped, and the lane then says why.
 
 ## Change your mind
 
