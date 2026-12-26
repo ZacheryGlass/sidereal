@@ -1,5 +1,87 @@
 # Changelog
 
+## 1.25.0 - 2026-12-26
+
+- Expanding and collapsing a run of commits is animated, where the rows changed at once: click its **+12** badge and its commits slide out of the row they are tucked beneath as the rows below make room, and click it again and they slide back in. It takes a fifth of a second, however many commits the run has. **Collapse Runs of Commits** in the **View** menu moves the same way. With **Play animations** off, or your system set to reduce motion, all of it shows at once.
+- **Standalone app**: the diff pane shows the images a commit or your working tree changes, where it said **This is a binary file.** The image as it was and as it is now are one above the other, or next to each other with **Side by Side** on, each shrunk to fit the pane, with its width and height and its file's size above it; an image added or deleted shows by itself. PNG, JPEG, GIF and WebP files of up to 10 MB show. So do they, up to 2 MB, in the graph an AI agent shows in a conversation.
+- **Standalone app**: **Highlight changes**, a switch above an image that changed, marks what changed in it: the old and the new image are laid over each other in gray, with every pixel that changed in red, and the bar says how many did, and what share of the image that is. **Tolerance** sets how much a pixel's color may differ before it counts, which leaves out most of what saving a JPEG again does to it; at 0% every difference counts. Where the image's size changed, the area only one of the two has counts as changed. A change of a single pixel shows in a large image shrunk to fit the pane too, and a small image, such as an icon, is enlarged. The switch stays as you left it.
+- In the tree of changed files, the folder under the pointer shows how many lines all the files in it added and removed, those in its subfolders too, where each file shows its own. While a filter hides some of the files, it counts the ones shown.
+- **Standalone app**: **Clone Repository...** and **Open Repository...** on the start screen and the **New Tab** page are taller and side by side, as wide together as the list of repositories, where one was over the other. The list is closer under them.
+- **Stage All**, **Unstage All** and staging a folder show at once however many files changed, where a few thousand files froze the graph for seconds.
+- The diff pane shows a diff with many rewritten lines sooner, long Markdown lines above all, where it froze for up to a third of a second.
+- The working tree or a commit with more than about 125,000 changed files in one folder shows its files, where its details failed to open.
+- The graph keeps up while something keeps writing files in the repository (a long build, a test run, a server's log): a commit, checkout or fetch made meanwhile shows within about five seconds, where nothing did until the writing stopped.
+- A build or install that writes thousands of ignored files into nested folders no longer keeps git busy for seconds, or far longer in a very large repository, to find out that nothing the graph shows has changed.
+- A commit, checkout, merge, pull, stash and the other actions that can be undone show in the graph sooner, on Windows above all: git runs fewer commands one after another to record how to undo them. So does a checkout with nothing uncommitted, which mostly no longer searches the whole working tree for changes in its way first.
+- Clicking a file of a commit shows its diff sooner: git runs one command for it, where it ran two one after the other.
+- **Standalone app**: opening a repository, **Load More** and every change of the graph take less time in repositories with many commits loaded or many branches: the graph reaches the window in a third to a seventh of the time.
+- Repositories with thousands of branches open and refresh faster: finding the width of the **Branches** menu takes a tenth of the time.
+- **Standalone app**: the sky of the start screen and the **New Tab** page uses half the processor time.
+- Moving the pointer down a right-click menu, or holding an arrow key, no longer lays the graph out for every item passed over: an action's preview shows once its item has been highlighted for a moment.
+- With the working tree open in the details, the graph refreshes sooner after a commit, a fetch or a checkout in a large repository: `git status` runs once for it, not twice.
+- **Standalone app** on Linux: showing a tab no longer holds the window up while every folder of a large repository's installed packages (`node_modules`, `venv`) and git objects is looked through.
+- A filter by author or message finishes sooner in repositories with many branches open side by side, where drawing the lines between the commits found could hold everything up for over a second.
+- Holding **Up** or **Down** with a commit's details open loads those of the commit it stops on, not of every commit on the way: they show at once, also where git starts slowly, as on Windows.
+- The details of a very large merge, and of a stash of many files, show sooner.
+- Skipping a commit of a rebase that others are to be squashed into no longer folds those into the commit before it, which could be one of the branch you rebase onto. They become a commit of their own, and the question says so first.
+- **Move to a new branch** no longer loses the commits it moves when a `post-checkout` hook fails, and neither it nor undoing a rebase leaves the branch half moved when you click **Cancel** part way.
+- Merging, rebasing, pushing and showing a branch take the branch where a tag has the same name. Git took the tag.
+- **Squash into one commit** in a merge or pull works where `merge.ff` is set to `no`, and is refused while other changes are staged, which it would have committed along. A pull that fast-forwards or merges also works where `pull.ff` or `merge.ff` is `only`.
+- Putting a stash back leaves what you have staged staged. Where the stash has staged changes too, **Apply stash** and **Pop stash** with **Reinstate the index** say that both can't be staged; Git unstaged yours first, and refused after. Undoing a pull keeps staged changes too.
+- Bringing back a deleted file (**Discard changes**, **Reset File**) is refused when an untracked file or folder took its place, which was deleted without a word. The question before a hard reset names those files.
+- **Stash changes** is refused while a merge, cherry pick or revert waits to be committed, which it ended without a word.
+- Changes with a file marked by `git add --intent-to-add` can be stashed, and are saved for **Undo**.
+- **Reset** resets nothing when another branch was checked out since you planned it, and **Skip** skips nothing when the rebase has moved on to another commit since you were asked.
+- When an action stops on conflicts after you switched to another repository, Sidereal no longer shows that repository's conflicts, or starts an AI agent, over the one you switched to. Nor does it close a dialog you are filling in: the conflicts show once you close it.
+- An access token in a remote's URL no longer reaches the log in part, when a long line was cut within it.
+- Finding your AI agents no longer waits on a shell that asks something as it starts.
+- The graph follows a commit made inside a submodule, and changes in a repository that keeps its refs in a `reftable`.
+- In VS Code, removing a workspace folder keeps its repositories that another workspace folder has, a link into a repository no longer resets that repository's settings in the graph, and the graph shows once you point **git.path** at a Git where the page said that Git is missing.
+- A branch folder named like `constructor` shows in the **References** view.
+- The web links of a commit, branch or file aren't offered for a remote whose SSH host is a name without a dot, such as an alias from your SSH config (`git@github-work:...`), which they took for a website.
+- Submodules whose path is in quotes in `.gitmodules` are found, and one with a branch named like a tag is rebased along again.
+- A file replaced by a folder of its name shows both in the files of a commit or of your changes, where the folder's files were missing.
+- The commit form's fields wait while a commit is being made, and only in its own repository, and **Commit** on a merge's banner fills in the merge's message also when the form is open already.
+- The diff pane shows a submodule's change where `diff.submodule` is set to `log`, and marks no words of a long line where only its line ending changed. Its conflict card's buttons follow an AI agent starting and ending its work on the file.
+- **Standalone app**: the keyboard stays inside **Settings** and the app's questions, **Escape** and **Enter** no longer close them while you compose text with an input method, a branch color such as `rgb(10, 20, 30)` can be typed in **Settings**, and tips wait until such a dialog is closed.
+- **Standalone app**: **Clone Repository** opens a repository whose submodules (or some of them) couldn't be cloned, and says what is missing, where it said the clone failed and left it in a folder it then refused to clone into.
+- **Standalone app**: opening a folder that Git refuses to read (another user owns it, say) shows what Git says, where it said the folder is in no repository. A file dropped on the window opens its repository.
+- **Standalone app**: a full disk no longer cuts short the file that keeps your tabs and settings, and a change that can't be saved holds until it can be.
+- **Standalone app**: a tab stays when its repository's drive is ejected. What you type or pick on the **New Tab** page stays when its list changes, and **Show Next Tab** goes from it to the window's only tab.
+- **Standalone app**: a file opened as it was at a commit has the line endings and the Git LFS content a checkout gives it.
+- **Standalone app** on Windows: the terminals and commands Sidereal starts are always Windows' own, where a repository with a `cmd.exe` or `powershell.exe` in it had that one run. **Open in Terminal** works for a repository in a network folder or in WSL.
+- **MCP**: the bar of git operations names the branch each one was on after a rebase of another branch that stopped or was aborted, after `git switch --orphan`, and for a branch renamed since. A pull and a cherry pick committed after their conflicts were resolved show as what they are, where they showed as a merge and a commit.
+- **MCP**: a click on an operation while **All** is on shows it on the branches in play. The graph isn't left locked after a quick switch from **All** back to **Focus**, or while it shows another repository.
+- **MCP**: with the agent plugin, the graph shows after git commands with a quoted path or setting, `--git-dir`, or `git stash list` after them, and no longer after `git push --dry-run` or `git branch 2>/dev/null`.
+- **MCP**: copied text with accents or other scripts is right on macOS, and an agent is told of at most 100 changed files.
+- A commit you open or select, or a run of commits you expand, while the graph is loading stays as the new commits arrive. Its details closed before.
+- **Standalone app**: **Fetch** in the file manager's Sidereal menu, and `sidereal --fetch`, fetch in a repository that has other worktrees too, where only its graph opened.
+- **VS Code**: a click on a branch or tag made since the graph last showed brings its commit in, where the graph asked whether to show the commit's history.
+- On a branch without commits (a new repository, or `git switch --orphan`), **Pull**, **Push** and **Commit** say so, where they said that HEAD is detached or that the graph doesn't show the branch.
+- **VS Code**: a tab saved with a commit's details open by version 1.6.0 or older comes back, where it stayed empty.
+- A rebase, merge or move to a new branch that Git refuses stays planned in the graph, with its order, ticks and messages, so you can put right what is in the way and start again. It was thrown away before. A rebase offers to stash changes you made after planning it, too.
+- In a rebase plan, a message typed for a commit goes along when the commit is squashed, and squashing into a commit whose message was edited adds the squashed commit's message. The open message follows the plan as you change it.
+- A merge plan follows the branches: it says so when a commit made meanwhile means it can't fast-forward any more.
+- With a commit checked out by itself (a detached HEAD), commits and branches can be dropped on its row again when a branch is there too.
+- **Squash into one commit** says why it can't be used while a merge, rebase, cherry pick or revert is in progress.
+- Moving commits to a new branch no longer starts by itself when you change the commits or the name right after pressing Enter, and a cherry pick doesn't replace what you planned while it was looked at.
+- **Manage Tags** shows a comparison with a remote only once it's here: the columns no longer slip while Git asks the remote, stopping a comparison stops it for good, and the last remote you chose is the one shown.
+- Links in commit messages no longer take in a closing bracket or `**` after them, as in "(see https://example.com/1)".
+- In the filter form, **Regular Expression** and **Match Case** go back to what they were when you close it without applying. Regular expressions can use Perl's own syntax, such as `(?i)`, and dates Git can't filter by are refused with the years it takes.
+- Escape while typing with an input method (for Japanese or Chinese, say) gives up what is being composed, not the whole dialog.
+- **Create Worktree** from a remote branch says at once that a branch of its name exists, instead of only disabling **Create**.
+- A form's list closes when the form scrolls, a dialog starts at the choice that is chosen, and **Push** no longer offers the branch of another remote whose name starts the same.
+- With Git older than 2.36, stashes made on a branch with a slash in its name are found as that branch's: they are offered when you come back to it, go back after a cherry pick, and stay tied to it when renamed.
+- The last line of what a hook or Git printed is no longer missing from an error when it has no line break.
+- Running out of file handles shows an error instead of breaking the action, and Git's password prompt works when the system's folder for it can't be used.
+- **Windows**: an external folder diff of a commit in the terminal compares it with its parent again.
+- Skipping a commit whose next one stops on conflicts too shows those conflicts, instead of saying the skip failed.
+- **Check Out Detached**, for a branch another worktree has checked out, stashes or brings along your uncommitted changes as you chose, and can be undone.
+- **Cancel** stops deleting files: those not deleted yet stay.
+- The step count of a rebase leaves out the lines that only move other branches along, and a cherry pick whose current commit you committed in a terminal no longer offers to skip it.
+- **Commit & Push** pushes nothing, and says so, when another branch was checked out in a terminal just before.
+- **Add Buttons from This Repository** reads files that start with a byte order mark, no longer takes settings of other tools in `pyproject.toml` for tasks, and on Windows quotes words PowerShell would change.
+
 ## 1.24.0 - 2026-12-23
 
 - Commits can be deleted from the checked-out branch by dragging them: a red **Drop from branch** lane shows below the **New branch** one as you drag them, and **Drop this commit** (**Drop these commits** for a selection) in their right-click menu does the same. A banner asks first, **Are you sure you want to drop 2 commits from feature?**, with the commits struck through in the graph. Nothing changes until you click **Drop 2 commits**, only your local branch changes then, and **Undo** puts them back. Where a commit after them would conflict without them, the banner says so before you decide, with **Let AI resolve conflicts** beside it, and the agent is told which commits you dropped, so that it doesn't bring their changes back.
