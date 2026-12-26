@@ -19,12 +19,19 @@ cmd=$(printf '%s' "$call" | sed -E 's/^.*command\\?"[[:space:]]*:[[:space:]]*\\?
 # --no-pager), then a command that changes a repository, or `branch` or `tag` with a name or an option that changes one.
 before='(^|[^[:alnum:]_.-]|\\[nrt])'
 git='git(\.exe)?(\\*")?'
-options='([[:space:]]+(-[Cc][[:space:]]+[^[:space:]]+|--?[[:alnum:]-]+(=[^[:space:]]+)?))*'
+# (An option's value may be quoted, whole or in part: "/w/my repo", user.name="A B".)
+value="([^[:space:]\"']|\"[^\"]*\"|'[^']*')+"
+options="([[:space:]]+((-[Cc]|--git-dir|--work-tree|--namespace)[[:space:]]+${value}|--?[[:alnum:]-]+(=${value})?))*"
 changes='(commit|merge|rebase|cherry-pick|revert|reset|stash|pull|push|checkout|switch|am)([^[:alnum:]_-]|$)'
 refs='branch[[:space:]]+(-[dDmMcCf]|--delete|--move|--copy|[[:alnum:]_./])|tag[[:space:]]+(-[adfsm]|--delete|--annotate|[[:alnum:]_./])'
+# Left out first: where the output goes ("2>/dev/null" is no branch's name), and what changes nothing: listing the
+# stashes, showing one, and a dry run.
+cmd=$(printf '%s' "$cmd" | sed -E \
+	-e 's#[0-9&]?>>?[[:space:]]*(&[0-9-]|[^[:space:];&|\\"]+)# #g' \
+	-e "s#${before}${git}${options}[[:space:]]+stash[[:space:]]+(list|show)#\\1 #g" \
+	-e "s#${before}${git}${options}[[:space:]]+(push|commit)[^;&|\"']*[[:space:]]--dry-run#\\1 #g" \
+	-e "s#${before}${git}${options}[[:space:]]+push[[:space:]]+-n([[:space:]]|\$)#\\1 #g")
 printf '%s' "$cmd" | grep -Eq "${before}${git}${options}[[:space:]]+(${changes}|${refs})" || exit 0
-# Listing the stashes, or showing one, changes nothing.
-printf '%s' "$cmd" | grep -Eq '[[:space:]]stash[[:space:]]+(list|show)([^[:alnum:]_-]|$)' && exit 0
 
 # Silent while a Sidereal view of the repository is on screen: it plays the operation by itself, which the model has no
 # way to know. The server notes which repositories have one (mcp/onScreen.ts: a file per server in its data folder, of
