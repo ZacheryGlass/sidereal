@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.26.0 - 2026-12-29
+
+- Rebasing a branch of more than ten commits shows one dashed arrow at a time, where an arrow for every commit covered the graph. In the plan, point at an old commit or its copy, or go through the actions with **Up** and **Down**, and the arrow between the two shows. While you drag the branch, it is that of the first commit replayed. Each old commit has its copy's number in the **Replay order** column, in a dashed outline, so the two can be matched however far apart they are.
+- The options of the right-click menus are on one line, where those between two things took two: **Rebase main onto feature**, **Merge feature into main**, **Reset main to this commit**. A menu widens for long branch names, which it used to cut short, up to about twice as wide as before. Only an option whose names are too long for that, or for the window, still goes on to a second line.
+- A right-click menu, or one of the toolbar's, opens over whatever is below or beside the graph, such as a commit's details, with all its actions in view. It was cut to the graph's height, and scrolled, however much room the window had. It also stays where it opened when the graph scrolls.
+- The label of a remote branch leaves the remote's name out where the repository has only one remote: **main** beside a cloud, where it said **origin/main**. Point at the label for the name in full. With more than one remote, the labels name them as before.
+- The **Push** card, the bar that says what was pushed, and the other bars, cards and dialogs that name a branch show its whole name. They cut it short at about 28 characters, however much room there was; now only a name too long for a line of its own is.
+- **Standalone app**: the diff pane's **Side by Side** button shows only where it changes something: for the lines of a diff, and for an image before and after its change. It showed, and did nothing, for a binary or an empty file, an image added or deleted, a file with conflicts, and a diff that is too large to show or couldn't be loaded.
+- **Standalone app**: double-click a tab to rename it, as **Rename...** in its menu and F2 do. Only the name on the tab changes, not the repository's folder; a blank name gives the folder's name back.
+- **Cancel** on a push or a fetch ends it also when what hangs is something Git started for it, such as a pre-push hook, or the connection to a server that doesn't answer. The notification stayed, with the work after it waiting, until that ended by itself. A hook is left to finish, as it may have your changes set aside, but the push it ran for doesn't go through.
+- A push that takes long says what it waits for: the hook that Git runs before it pushes, by its name, or the remote. Cancelled while the hook runs, it says that the hook goes on.
+
 ## 1.25.0 - 2026-12-26
 
 - Expanding and collapsing a run of commits is animated, where the rows changed at once: click its **+12** badge and its commits slide out of the row they are tucked beneath as the rows below make room, and click it again and they slide back in. It takes a fifth of a second, however many commits the run has. **Collapse Runs of Commits** in the **View** menu moves the same way. With **Play animations** off, or your system set to reduce motion, all of it shows at once.
