@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.27.0 - 2026-12-30
+
+For VS Code only: the standalone app, the MCP server and the agent plugin stay at 1.26.0.
+
+- **VS Code**: the commit graph can show in the bottom panel again, below the files you edit. Set **Sidereal: Open In** (`sidereal.openIn`) to **Panel**, and **Open Sidereal View** and the side bar open it there. It shows one repository at a time, the one you pick in its **Repo** dropdown or in the side bar, and a submodule or a worktree you go to from it shows in the panel too. A commit's details open beside the graph there, not below it, as the panel is short. **Open Sidereal in Editor Tab**, a button in the panel's title, opens its repository in a tab, and an editor tab in view keeps answering clicks in the side bar on its own repository. **Editor Tab** stays the default, with nothing of Sidereal in the panel. If you had set **Panel** before 1.10.0 took it away, and left it set, the graph opens there again.
+- **Cancel** pressed just as the checkout of a branch starts no longer shows an error. The checkout was cancelled all the same.
+- **Review changes**, after **Resolve with AI**, keeps the resolved file selected. The selection could go again a moment later, once the graph showed the file as staged.
+- A rebase, a merge, a drop or a move of commits to a new branch isn't planned anymore for a branch that was switched away from, in a terminal say, while Git read its commits. Its plan opened over the branch checked out since.
+
 ## 1.26.0 - 2026-12-29
 
 - Rebasing a branch of more than ten commits shows one dashed arrow at a time, where an arrow for every commit covered the graph. In the plan, point at an old commit or its copy, or go through the actions with **Up** and **Down**, and the arrow between the two shows. While you drag the branch, it is that of the first commit replayed. Each old commit has its copy's number in the **Replay order** column, in a dashed outline, so the two can be matched however far apart they are.
